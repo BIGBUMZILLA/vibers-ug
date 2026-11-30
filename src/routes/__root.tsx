@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ThemeProvider } from "@/lib/theme";
 import { UrbanDoodles } from "@/components/UrbanDoodles";
 import { GarryProvider } from "@/components/GarryAssistant";
+import { MessageNotifier } from "@/components/MessageNotifier";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -157,6 +158,7 @@ function RootComponent() {
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <UrbanDoodles />
         <GarryProvider><Outlet /></GarryProvider>
+        <MessageNotifier />
         <Toaster position="top-center" />
       </ThemeProvider>
     </QueryClientProvider>

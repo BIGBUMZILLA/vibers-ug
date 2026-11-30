@@ -164,7 +164,7 @@ function SettingsPage() {
       <Section title="Notifications">
         <Toggle id="mn" label="Message notifications" checked={s.message_notifications} onChange={(v) => void save("message_notifications", v)} />
         <Toggle id="gn" label="Group notifications" checked={s.group_notifications} onChange={(v) => void save("group_notifications", v)} />
-        <Toggle id="ns" label="Sounds" checked={s.notification_sound} onChange={(v) => void save("notification_sound", v)} />
+        <Toggle id="ns" label="Sounds (cat meow)" checked={s.notification_sound} onChange={(v) => void save("notification_sound", v)} />
         <Toggle id="np" label="Show preview" checked={s.notification_preview} onChange={(v) => void save("notification_preview", v)} />
       </Section>
 
