@@ -64,6 +64,13 @@
       "when": 1791159314098,
       "tag": "0008_restrict_member_and_post_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796001171175,
+      "tag": "0009_restrict_channel_community_reads",
+      "breakpoints": true
     }
   ]
 }

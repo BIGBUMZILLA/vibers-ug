@@ -1,0 +1,6 @@
+DROP POLICY IF EXISTS "Anyone signed in can browse channels" ON public.channels;
+CREATE POLICY "Members and creators can view channels" ON public.channels FOR SELECT TO authenticated USING (created_by = auth.uid() OR public.is_channel_member(id, auth.uid()));
+DROP POLICY IF EXISTS "Browse communities" ON public.communities;
+CREATE POLICY "Members and creators can view communities" ON public.communities FOR SELECT TO authenticated USING (created_by = auth.uid() OR EXISTS (SELECT 1 FROM public.community_members m WHERE m.community_id = communities.id AND m.user_id = auth.uid()));
+DROP POLICY IF EXISTS "Read community groups" ON public.community_groups;
+CREATE POLICY "Members can view community groups" ON public.community_groups FOR SELECT TO authenticated USING (EXISTS (SELECT 1 FROM public.community_members m WHERE m.community_id = community_groups.community_id AND m.user_id = auth.uid()) OR EXISTS (SELECT 1 FROM public.communities c WHERE c.id = community_groups.community_id AND c.created_by = auth.uid()));
