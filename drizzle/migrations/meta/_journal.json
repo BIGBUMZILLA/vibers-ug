@@ -71,6 +71,13 @@
       "when": 1796001171175,
       "tag": "0009_restrict_channel_community_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796001247974,
+      "tag": "0010_restrict_avatar_reads",
+      "breakpoints": true
     }
   ]
 }
