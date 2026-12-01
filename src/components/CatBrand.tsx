@@ -1,6 +1,9 @@
-import catMascot from "@/assets/viber-ug-cat.png";
+import regularMascot from "@/assets/garry-regular.webp.asset.json";
+import christmasMascot from "@/assets/garry-christmas.webp.asset.json";
+import { useSeason } from "@/components/SeasonalDecor";
 
 export function CatBrand({ compact = false }: { compact?: boolean }) {
+  const christmas = useSeason() === "christmas";
   return (
     <div
       className={`cat-badge flex shrink-0 items-center justify-center rounded-full bg-background cat-glow ${
@@ -8,10 +11,10 @@ export function CatBrand({ compact = false }: { compact?: boolean }) {
       }`}
     >
       <img
-        src={catMascot}
-        alt="Garry, the VIBER UG 256 cat"
-        width={1024}
-        height={1024}
+        src={christmas ? christmasMascot.url : regularMascot.url}
+        alt={christmas ? "Garry wearing a Santa hat and white beard" : "Garry, the VIBER UG 256 cat"}
+        width={384}
+        height={384}
         className={`cat-wiggle object-contain ${compact ? "h-9 w-9" : "h-32 w-32 sm:h-36 sm:w-36"}`}
       />
     </div>

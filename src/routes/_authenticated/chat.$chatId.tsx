@@ -65,7 +65,7 @@ function ChatRoom() {
         .maybeSingle(),
       supabase
         .from("conversation_participants")
-        .select("user_id, last_read_at")
+        .select("user_id, last_read_at, cleared_at")
         .eq("conversation_id", chatId),
       supabase
         .from("messages")
@@ -78,12 +78,7 @@ function ChatRoom() {
       return;
     }
     setConvo(c);
-    const { data: me } = await supabase
-      .from("conversation_participants")
-      .select("cleared_at")
-      .eq("conversation_id", chatId)
-      .eq("user_id", user.id)
-      .maybeSingle();
+    const me = parts?.find((part) => part.user_id === user.id);
     const cleared = me ? new Date(me.cleared_at).getTime() : 0;
     setMessages(((msgs ?? []) as Message[]).filter((m) => new Date(m.created_at).getTime() > cleared));
     setReads(Object.fromEntries((parts ?? []).map((p) => [p.user_id, p.last_read_at])));
@@ -109,6 +104,11 @@ function ChatRoom() {
 
   useEffect(() => {
     if (!user) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const reload = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => void load(), 100);
+    };
     void touchPresence(user.id);
     const beat = setInterval(() => void touchPresence(user.id), 45_000);
     const channel = supabase
@@ -116,19 +116,26 @@ function ChatRoom() {
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "messages", filter: `conversation_id=eq.${chatId}` },
-        () => void load(),
+        reload,
       )
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "message_reactions" },
-        () => void load(),
+        reload,
       )
-      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "profiles" }, () =>
-        void load(),
-      )
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "profiles" }, (payload) => {
+        setPeople((current) => current.map((person) => person.id === payload.new['id'] ? { ...person, ...payload.new } as Profile : person));
+      })
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "conversation_participants", filter: `conversation_id=eq.${chatId}` }, (payload) => {
+        const id = payload.new['user_id'];
+        const at = payload.new['last_read_at'];
+        if (typeof id === "string" && typeof at === "string") setReads((current) => ({ ...current, [id]: at }));
+        if (payload.old['cleared_at'] !== payload.new['cleared_at'] && id === user.id) reload();
+      })
       .subscribe();
     return () => {
       clearInterval(beat);
+      if (timer) clearTimeout(timer);
       supabase.removeChannel(channel);
     };
   }, [chatId, user, load]);

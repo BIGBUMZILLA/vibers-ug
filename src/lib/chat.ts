@@ -106,23 +106,22 @@ export async function listConversations(meId: string): Promise<ConversationSumma
   if (!convos?.length) return [];
   const ids = convos.map((c) => c.id);
 
-  const { data: parts } = await supabase
-    .from("conversation_participants")
-    .select("conversation_id, user_id, last_read_at, cleared_at")
-    .in("conversation_id", ids);
+  const [{ data: parts }, { data: msgs }] = await Promise.all([
+    supabase.from("conversation_participants")
+      .select("conversation_id, user_id, last_read_at, cleared_at")
+      .in("conversation_id", ids),
+    supabase.from("messages")
+      .select("id, conversation_id, sender_id, content, image_url, is_deleted, edited_at, created_at")
+      .in("conversation_id", ids)
+      .order("created_at", { ascending: false })
+      .limit(500),
+  ]);
 
   const otherIds = [...new Set((parts ?? []).map((p) => p.user_id).filter((id) => id !== meId))];
   const { data: profiles } = otherIds.length
     ? await supabase.from("profiles").select("*").in("id", otherIds)
     : { data: [] as Profile[] };
   const profileMap = new Map((profiles ?? []).map((p) => [p.id, p as Profile]));
-
-  const { data: msgs } = await supabase
-    .from("messages")
-    .select("*")
-    .in("conversation_id", ids)
-    .order("created_at", { ascending: false })
-    .limit(500);
 
   return convos.map((c) => {
     const mine = (parts ?? []).find((p) => p.conversation_id === c.id && p.user_id === meId);

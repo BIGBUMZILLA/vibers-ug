@@ -7,16 +7,26 @@ import { type ErrorComponentProps,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ThemeProvider } from "@/lib/theme";
 import { UrbanDoodles } from "@/components/UrbanDoodles";
-import { GarryProvider } from "@/components/GarryAssistant";
+import { CatBrand } from "@/components/CatBrand";
+import { SeasonalProvider } from "@/components/SeasonalDecor";
+import { Button } from "@/components/ui/button";
 import { MessageNotifier } from "@/components/MessageNotifier";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { useState } from "react";
+
+function GlobalGarry() {
+  const [open, setOpen] = useState(false);
+  return <><Button variant="outline" onClick={() => setOpen(true)} title="Ask Garry AI" aria-label="Ask Garry AI" className="fixed bottom-20 right-4 z-30 h-12 gap-2 rounded-full border-primary/40 bg-card px-3 shadow-lg md:bottom-5"><CatBrand compact/><span className="font-display text-xs font-bold">GARRY AI</span></Button>{open && <Suspense fallback={null}><LazyGarryModal onClose={() => setOpen(false)}/></Suspense>}</>;
+}
+
+const LazyGarryModal = lazy(() => import("@/components/GarryModal"));
 
 
 function NotFoundComponent() {
@@ -122,7 +132,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -155,11 +165,14 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
+        <SeasonalProvider>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <UrbanDoodles />
-        <GarryProvider><Outlet /></GarryProvider>
+        <Outlet />
+        <GlobalGarry />
         <MessageNotifier />
         <Toaster position="top-center" />
+        </SeasonalProvider>
       </ThemeProvider>
     </QueryClientProvider>
   );

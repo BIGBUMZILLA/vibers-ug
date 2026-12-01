@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Load the global AI dialog on demand so normal navigation does not download AI rendering libraries.
+- Cache conversation lists by signed-in user and coalesce realtime invalidations; presence-only changes must not reload message history.
+- Derive seasonal presentation from the Africa/Kampala calendar after hydration; keep it independent of saved dark/light preferences.
