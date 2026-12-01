@@ -17,5 +17,5 @@ export function SeasonalProvider({ children }: { children: ReactNode }) {
     document.addEventListener("visibilitychange", update);
     return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", update); };
   }, []);
-  return <SeasonContext.Provider value={season}>{children}{season === "christmas" && <div className="seasonal-decor" aria-hidden="true"><div className="christmas-lights"/><div className="christmas-corner christmas-corner-left">✦</div><div className="christmas-corner christmas-corner-right">✦</div><div className="seasonal-snow">{Array.from({ length: 20 }, (_, i) => <span key={i} className={`snowflake snowflake-${i % 10}`} />)}</div></div>}</SeasonContext.Provider>;
+  return <SeasonContext.Provider value={season}>{children}{season === "christmas" && <div className="seasonal-decor" aria-hidden="true"><div className="christmas-lights"/><div className="christmas-corner christmas-corner-left">✦</div><div className="christmas-corner christmas-corner-right">✦</div><div className="seasonal-snow">{Array.from({ length: 60 }, (_, i) => <span key={i} className={`snowflake snowflake-${i % 10}`} />)}</div></div>}</SeasonContext.Provider>;
 }
