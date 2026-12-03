@@ -82,7 +82,7 @@ export function ChatList() {
     if (!term || !meId) return;
     const match = await findProfileByUsername(term, meId);
     if (!match) {
-      toast.error(`No one on VIBER UG matches "${term}"`);
+      toast.error(`No one on VIBERS UG matches "${term}"`);
       return;
     }
     await openWith(match.id);
@@ -93,7 +93,7 @@ export function ChatList() {
       <header className="bg-primary px-4 py-3 text-primary-foreground">
         <div className="flex items-center justify-between">
           <h1 className="flex items-center gap-2 font-display text-lg font-bold">
-            <CatBrand compact /> VIBER UG
+            <CatBrand compact /> VIBERS UG
           </h1>
           <div className="flex items-center gap-1">
             <ThemeToggle onPrimary />
@@ -223,7 +223,7 @@ export function ChatList() {
         {people.length > 0 && (
           <div>
             <p className="px-4 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              People on VIBER UG
+              People on VIBERS UG
             </p>
             <ul>
               {people.map((p) => (

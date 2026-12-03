@@ -12,10 +12,10 @@ import { Switch } from "@/components/ui/switch";
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
     meta: [
-      { title: "Settings · VIBER UG 256" },
-      { name: "description", content: "Theme, privacy, notifications, chats, storage and help for VIBER UG 256." },
-      { property: "og:title", content: "Settings · VIBER UG 256" },
-      { property: "og:description", content: "Manage your VIBER UG 256 preferences." },
+      { title: "Settings · VIBERS UG 256" },
+      { name: "description", content: "Theme, privacy, notifications, chats, storage and help for VIBERS UG 256." },
+      { property: "og:title", content: "Settings · VIBERS UG 256" },
+      { property: "og:description", content: "Manage your VIBERS UG 256 preferences." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -184,7 +184,7 @@ function SettingsPage() {
         <div className="space-y-1 px-2 text-sm text-muted-foreground">
           <p>Need a hand? Ask GARRY AI with the button at the bottom corner.</p>
           <p>Be respectful — no spam, scams or harassment. Accounts that break the rules get removed.</p>
-          <p>VIBER UG 256 · Made in Kampala</p>
+          <p>VIBERS UG 256 · Made in Kampala</p>
         </div>
       </Section>
 

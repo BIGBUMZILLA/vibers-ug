@@ -23,10 +23,10 @@ const REACTIONS = ["❤️", "😂", "👍", "😮", "😢", "🙏"];
 export const Route = createFileRoute("/_authenticated/chat/$chatId")({
   head: () => ({
     meta: [
-      { title: "Conversation · VIBER UG" },
-      { name: "description", content: "Chat in real time and share photos on VIBER UG." },
-      { property: "og:title", content: "Conversation · VIBER UG" },
-      { property: "og:description", content: "Chat in real time and share photos on VIBER UG." },
+      { title: "Conversation · VIBERS UG" },
+      { name: "description", content: "Chat in real time and share photos on VIBERS UG." },
+      { property: "og:title", content: "Conversation · VIBERS UG" },
+      { property: "og:description", content: "Chat in real time and share photos on VIBERS UG." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

@@ -12,7 +12,7 @@ export function CatBrand({ compact = false }: { compact?: boolean }) {
     >
       <img
         src={christmas ? christmasMascot.url : regularMascot.url}
-        alt={christmas ? "Garry wearing a Santa hat and white beard" : "Garry, the VIBER UG 256 cat"}
+        alt={christmas ? "Garry wearing a Santa hat and white beard" : "Garry, the VIBERS UG 256 cat"}
         width={384}
         height={384}
         className={`cat-wiggle object-contain ${compact ? "h-9 w-9" : "h-32 w-32 sm:h-36 sm:w-36"}`}

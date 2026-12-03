@@ -93,7 +93,7 @@ export function NewChatDialog({
           placeholder="Search by name, username or phone number"
         />
         <p className="text-xs text-muted-foreground">
-          Everyone on VIBER UG is listed here — type a phone number to find someone directly.
+          Everyone on VIBERS UG is listed here — type a phone number to find someone directly.
         </p>
         <ul className="max-h-72 overflow-y-auto">
           {people.map((p) => {

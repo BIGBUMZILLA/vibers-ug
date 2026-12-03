@@ -15,6 +15,7 @@ import { ThemeProvider } from "@/lib/theme";
 import { UrbanDoodles } from "@/components/UrbanDoodles";
 import { CatBrand } from "@/components/CatBrand";
 import { SeasonalProvider } from "@/components/SeasonalDecor";
+import { GlobalHolidayCountdown } from "@/components/HolidayCountdown";
 import { Button } from "@/components/ui/button";
 import { MessageNotifier } from "@/components/MessageNotifier";
 import { Toaster } from "@/components/ui/sonner";
@@ -94,14 +95,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "VIBER UG 256 — The Pearl, connected" },
+      { title: "VIBERS UG 256 — The Pearl, connected" },
       {
         name: "description",
         content:
-          "VIBER UG 256 is an urban Kampala messenger for real-time chats, groups and photos.",
+          "VIBERS UG 256 is an urban Kampala messenger for real-time chats, groups and photos.",
       },
-      { name: "author", content: "VIBER UG" },
-      { property: "og:title", content: "VIBER UG 256 — The Pearl, connected" },
+      { name: "author", content: "VIBERS UG" },
+      { property: "og:title", content: "VIBERS UG 256 — The Pearl, connected" },
       {
         property: "og:description",
         content: "Chat one-to-one or in groups, share photos, and switch between light and dark.",
@@ -170,6 +171,7 @@ function RootComponent() {
         <UrbanDoodles />
         <Outlet />
         <GlobalGarry />
+        <GlobalHolidayCountdown />
         <MessageNotifier />
         <Toaster position="top-center" />
         </SeasonalProvider>

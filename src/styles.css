@@ -197,3 +197,50 @@ body { margin: 0; letter-spacing: 0; }
 .snowflake-9 { left: 94%; animation-delay: -4s; }
 @keyframes snow-fall { to { transform: translate3d(25px, 105dvh, 0); } }
 @media (prefers-reduced-motion: reduce) { .seasonal-snow { display: none; } }
+
+.christmas-side-lights { position: absolute; top: 82px; bottom: 86px; width: 5px; opacity: .42; background: repeating-linear-gradient(180deg, var(--festive-red) 0 4px, transparent 4px 28px, var(--festive-gold) 28px 32px, transparent 32px 56px, var(--festive-green) 56px 60px, transparent 60px 84px); }
+.christmas-side-lights-left { left: 7px; }
+.christmas-side-lights-right { right: 7px; transform: translateY(18px); }
+.christmas-wreath { position: absolute; top: 42px; left: 24px; width: 45px; height: 45px; border: 7px solid var(--festive-green); border-radius: 50%; opacity: .42; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--festive-gold) 40%, transparent); }
+.christmas-wreath::before, .christmas-wreath::after { content: ""; position: absolute; bottom: -9px; width: 13px; height: 9px; background: var(--festive-red); border-radius: 8px 2px; }
+.christmas-wreath::before { left: 7px; transform: rotate(24deg); }
+.christmas-wreath::after { right: 7px; transform: rotate(-24deg) scaleX(-1); }
+.christmas-tree { position: absolute; left: 26px; bottom: 25px; width: 62px; height: 82px; opacity: .4; }
+.christmas-tree-star { position: absolute; top: -9px; left: 24px; color: var(--festive-gold); font-size: 17px; }
+.christmas-tree-layer { position: absolute; left: 50%; width: 0; height: 0; transform: translateX(-50%); border-left: 18px solid transparent; border-right: 18px solid transparent; border-bottom: 28px solid var(--festive-green); }
+.christmas-tree-layer-one { top: 8px; }
+.christmas-tree-layer-two { top: 24px; border-left-width: 24px; border-right-width: 24px; border-bottom-width: 34px; }
+.christmas-tree-layer-three { top: 42px; border-left-width: 30px; border-right-width: 30px; border-bottom-width: 36px; }
+.christmas-tree-trunk { position: absolute; bottom: 0; left: 26px; width: 11px; height: 12px; background: var(--festive-gold); }
+.christmas-presents { position: absolute; right: 24px; bottom: 24px; width: 72px; height: 47px; opacity: .45; }
+.christmas-present { position: absolute; bottom: 0; display: block; border: 1px solid var(--festive-gold); border-radius: 2px; }
+.christmas-present::before { content: ""; position: absolute; top: -5px; left: -2px; right: -2px; height: 5px; background: inherit; border: inherit; }
+.christmas-present-one { left: 0; width: 36px; height: 29px; background: linear-gradient(90deg, transparent 42%, var(--festive-gold) 42% 58%, transparent 58%), var(--festive-red); }
+.christmas-present-two { right: 0; width: 32px; height: 39px; background: linear-gradient(90deg, transparent 42%, var(--festive-red) 42% 58%, transparent 58%), var(--festive-green); }
+.christmas-star { position: absolute; color: var(--festive-gold); font-size: 13px; opacity: .45; animation: festive-twinkle 3.5s ease-in-out infinite; }
+.christmas-star-0 { top: 17%; left: 8%; }
+.christmas-star-1 { top: 29%; right: 7%; animation-delay: -1s; }
+.christmas-star-2 { top: 47%; left: 4%; animation-delay: -2s; }
+.christmas-star-3 { top: 60%; right: 5%; animation-delay: -.5s; }
+.christmas-star-4 { top: 75%; left: 10%; animation-delay: -2.8s; }
+.christmas-star-5 { top: 83%; right: 11%; animation-delay: -1.7s; }
+@keyframes festive-twinkle { 0%, 100% { opacity: .2; transform: scale(.8) rotate(0); } 50% { opacity: .7; transform: scale(1.15) rotate(20deg); } }
+.christmas-greeting { color: var(--festive-gold); text-shadow: 0 0 18px color-mix(in srgb, var(--festive-gold) 20%, transparent); }
+.holiday-day { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; font-size: 7px; color: var(--muted-foreground); }
+.holiday-day-target { background: var(--primary); color: var(--primary-foreground); font-weight: 700; box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 30%, transparent); }
+.holiday-day-today:not(.holiday-day-target) { border: 1px solid var(--festive-gold); color: var(--foreground); }
+@media (max-width: 640px) { .christmas-wreath { left: 12px; transform: scale(.72); } .christmas-tree { left: 10px; bottom: 75px; transform: scale(.68); transform-origin: bottom left; } .christmas-presents { right: 10px; bottom: 78px; transform: scale(.72); transform-origin: bottom right; } .christmas-side-lights { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .christmas-star { animation: none; } }
+
+.holiday-calendar-tab { position: fixed; right: 0; top: 42%; z-index: 30; height: auto; flex-direction: column; gap: 5px; border-right: 0; border-radius: 12px 0 0 12px; background: var(--card); padding: 10px 8px; box-shadow: var(--brand-glow); }
+.holiday-calendar-panel { position: fixed; top: 72px; right: 12px; z-index: 46; width: min(290px, calc(100vw - 24px)); visibility: hidden; transform: translateX(calc(100% + 24px)); transition: transform 180ms ease, visibility 180ms; }
+.holiday-calendar-open .holiday-calendar-panel { visibility: visible; transform: translateX(0); }
+.holiday-calendar-backdrop { position: fixed; inset: 0; z-index: 45; display: none; border: 0; background: color-mix(in srgb, var(--background) 82%, transparent); }
+.holiday-calendar-open .holiday-calendar-backdrop { display: block; }
+.holiday-calendar-mobile-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+@media (min-width: 1280px) {
+  [data-season="christmas"] body, [data-season="new-year"] body { padding-right: 290px; }
+  .holiday-calendar-tab, .holiday-calendar-backdrop, .holiday-calendar-mobile-header { display: none; }
+  .holiday-calendar-panel { top: 82px; right: 16px; z-index: 25; width: 258px; visibility: visible; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .holiday-calendar-panel { transition: none; } }

@@ -6,9 +6,9 @@ import { Placeholder } from "@/components/Placeholder";
 export const Route = createFileRoute("/_authenticated/communities")({
   head: () => ({
     meta: [
-      { title: "Communities — VIBER UG" },
-      { name: "description", content: "Bring related groups together in a VIBER UG community." },
-      { property: "og:title", content: "Communities — VIBER UG" },
+      { title: "Communities — VIBERS UG" },
+      { name: "description", content: "Bring related groups together in a VIBERS UG community." },
+      { property: "og:title", content: "Communities — VIBERS UG" },
       { property: "og:description", content: "Bring related groups together in one place." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

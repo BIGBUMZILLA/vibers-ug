@@ -18,7 +18,7 @@ function Rail({ vertical }: { vertical: boolean }) {
   return (
     <nav className={base} aria-label="Main navigation">
       {vertical && (
-        <Link to="/chats" className="mb-3" aria-label="VIBER UG home">
+        <Link to="/chats" className="mb-3" aria-label="VIBERS UG home">
           <CatBrand compact />
         </Link>
       )}

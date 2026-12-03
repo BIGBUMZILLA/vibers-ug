@@ -6,10 +6,10 @@ import { Placeholder } from "@/components/Placeholder";
 export const Route = createFileRoute("/_authenticated/channels")({
   head: () => ({
     meta: [
-      { title: "Channels — VIBER UG" },
-      { name: "description", content: "Follow broadcast channels inside VIBER UG." },
-      { property: "og:title", content: "Channels — VIBER UG" },
-      { property: "og:description", content: "Follow broadcast channels inside VIBER UG." },
+      { title: "Channels — VIBERS UG" },
+      { name: "description", content: "Follow broadcast channels inside VIBERS UG." },
+      { property: "og:title", content: "Channels — VIBERS UG" },
+      { property: "og:description", content: "Follow broadcast channels inside VIBERS UG." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

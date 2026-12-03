@@ -8,9 +8,9 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/demo")({
   head: () => ({
     meta: [
-      { title: "Demo mode · VIBER UG 256" },
-      { name: "description", content: "Try VIBER UG 256 offline with the Garry demo account." },
-      { property: "og:title", content: "Demo mode · VIBER UG 256" },
+      { title: "Demo mode · VIBERS UG 256" },
+      { name: "description", content: "Try VIBERS UG 256 offline with the Garry demo account." },
+      { property: "og:title", content: "Demo mode · VIBERS UG 256" },
       { property: "og:description", content: "Try the Kampala messenger without an account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

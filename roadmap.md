@@ -1,4 +1,9 @@
-# VIBER UG 256
+# VIBERS UG 256
+- [x] Add GARRY picture generation with natural requests and an explicit Picture mode.
+- [x] Add the Christmas/New Year greeting and VIBERS wordmark spelling.
+- [x] Add more lightweight Christmas decorations; verify the complete flow.
+- [x] Add a themed Kampala-time calendar with Christmas and New Year countdowns.
+- [x] Keep the holiday calendar on the right side of every page, with a small-screen drawer.
 - [x] Reduce repeated chat loading and initial AI downloads; verify and request publishing.
 - [x] Add calendar-driven Christmas mascot, decorations and lightweight snow; verify and request publishing.
 - [x] Apply black/lime Kampala identity, fonts, corner doodles and glowing cat.
