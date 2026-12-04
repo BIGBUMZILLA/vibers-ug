@@ -40,9 +40,9 @@ function ProfilePage() {
 
   async function save() {
     if (!profile || !user) return;
-    const cleanUsername = profile.username.toLowerCase().replace(/[^a-z0-9_]/g, "");
-    if (cleanUsername.length < 3) {
-      toast.error("Username must have at least 3 letters or numbers");
+    const cleanName = profile.display_name.trim().replace(/\s+/g, " ");
+    if (cleanName.length < 2 || cleanName.includes("@")) {
+      toast.error("Enter your name (at least 2 letters, no email)");
       return;
     }
     const typedPhone = (profile.phone ?? "").trim();
@@ -55,7 +55,7 @@ function ProfilePage() {
     const { error } = await supabase
       .from("profiles")
       .update({
-        username: cleanUsername,
+        display_name: cleanName,
         about: profile.about,
         phone: typedPhone || null,
         phone_e164: e164,
@@ -125,6 +125,7 @@ function ProfilePage() {
                 <Camera className="h-4 w-4" />
               </span>
             </button>
+            <p className="font-display text-xl font-bold">{publicUsername(profile)}</p>
               <span className="inline-flex items-center gap-1 rounded-full border border-primary/50 bg-primary/10 px-3 py-1 text-xs font-semibold text-foreground">
                 <span className="text-primary">✔</span> Urban Verified
               </span>
@@ -144,11 +145,13 @@ function ProfilePage() {
             <Label htmlFor="username">Username</Label>
             <Input
               id="username"
-              value={profile.username}
-              onChange={(e) => setProfile({ ...profile, username: e.target.value })}
+              value={profile.display_name}
+              maxLength={40}
+              placeholder="Your name"
+              onChange={(e) => setProfile({ ...profile, display_name: e.target.value })}
             />
             <p className="text-xs text-muted-foreground">
-              Friends can find you with @{profile.username}
+              This is the name everyone sees in chats.
             </p>
           </div>
           <div className="space-y-2">

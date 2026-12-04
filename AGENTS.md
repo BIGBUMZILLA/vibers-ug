@@ -12,4 +12,4 @@
 - Load the global AI dialog on demand so normal navigation does not download AI rendering libraries.
 - Cache conversation lists by signed-in user and coalesce realtime invalidations; presence-only changes must not reload message history.
 - Derive seasonal presentation from the Africa/Kampala calendar after hydration; keep it independent of saved dark/light preferences.
-- Use the shared publicUsername helper for public identity labels so directories, chats, and notifications never fall back to private account fields.
+- Use the shared publicUsername helper for public identity labels: show the person's chosen name (display_name) with no "@", never an email; the user sees email-derived handles as emails.

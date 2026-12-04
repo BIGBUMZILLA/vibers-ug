@@ -30,7 +30,7 @@ export function MessageNotifier() {
         const [{ data: settings }, { data: convo }, { data: sender }] = await Promise.all([
           supabase.from("user_settings").select("message_notifications, group_notifications, notification_sound, notification_preview").eq("user_id", user.id).maybeSingle(),
           supabase.from("conversations").select("is_group, title").eq("id", m.conversation_id).maybeSingle(),
-          supabase.from("profiles").select("username").eq("id", m.sender_id).maybeSingle(),
+          supabase.from("profiles").select("username, display_name").eq("id", m.sender_id).maybeSingle(),
         ]);
         const prefs: Prefs = { ...DEFAULTS, ...(settings ?? {}) };
         const isGroup = convo?.is_group ?? false;
