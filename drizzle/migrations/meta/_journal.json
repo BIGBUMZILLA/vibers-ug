@@ -78,6 +78,13 @@
       "when": 1796001247974,
       "tag": "0010_restrict_avatar_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796361986350,
+      "tag": "0011_new_user_name_never_from_email",
+      "breakpoints": true
     }
   ]
 }

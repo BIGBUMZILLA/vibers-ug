@@ -20,6 +20,7 @@ export type Database = {
           blocker_id: string
           created_at: string
         }
+        ComputedFields: never
         Insert: {
           blocked_id: string
           blocker_id: string
@@ -39,6 +40,7 @@ export type Database = {
           joined_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           channel_id: string
           is_admin?: boolean
@@ -70,6 +72,7 @@ export type Database = {
           id: string
           image_url: string | null
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           channel_id: string
@@ -105,6 +108,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -132,6 +136,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -156,6 +161,7 @@ export type Database = {
           community_id: string
           conversation_id: string
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           community_id: string
@@ -190,6 +196,7 @@ export type Database = {
           joined_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           community_id: string
           is_admin?: boolean
@@ -221,6 +228,7 @@ export type Database = {
           last_read_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cleared_at?: string
           conversation_id: string
@@ -257,6 +265,7 @@ export type Database = {
           last_message_at: string
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -284,6 +293,7 @@ export type Database = {
           message_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji: string
@@ -320,6 +330,7 @@ export type Database = {
           reply_to: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           conversation_id: string
@@ -375,6 +386,7 @@ export type Database = {
           phone_e164: string | null
           username: string
         }
+        ComputedFields: never
         Insert: {
           about?: string
           avatar_url?: string | null
@@ -405,6 +417,7 @@ export type Database = {
           viewed_at: string
           viewer_id: string
         }
+        ComputedFields: never
         Insert: {
           status_id: string
           viewed_at?: string
@@ -435,6 +448,7 @@ export type Database = {
           image_url: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           background?: string
           content?: string | null
@@ -473,6 +487,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           about_visibility?: string
           chat_wallpaper?: string
@@ -514,7 +529,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      clear_my_chats: { Args: never; Returns: undefined }
+      clear_my_chats: { Args: Record<PropertyKey, never>; Returns: undefined }
       conversation_blocked_for: {
         Args: { _conversation_id: string; _user_id: string }
         Returns: boolean

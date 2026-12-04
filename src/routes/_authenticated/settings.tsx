@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useTheme } from "@/lib/theme";
 import { listBlockRelations, unblockUser } from "@/lib/chat";
+import { publicUsername } from "@/lib/public-identity";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 
@@ -80,15 +81,20 @@ function SettingsPage() {
   const { theme, toggle, doodles, toggleDoodles } = useTheme();
   const [s, setS] = useState<Settings>(DEFAULTS);
   const [blocked, setBlocked] = useState<string[]>([]);
+  const [blockedNames, setBlockedNames] = useState<Record<string, string>>({});
 
   useEffect(() => {
     if (!user) return;
     void supabase.from("user_settings").select("*").eq("user_id", user.id).maybeSingle().then(({ data }) => {
       if (data) setS({ ...DEFAULTS, ...(data as Partial<Settings>) });
     });
-    void listBlockRelations(user.id).then((rows) =>
-      setBlocked(rows.filter((r) => r.iBlockedThem).map((r) => r.otherId)),
-    ).catch(() => {});
+    void listBlockRelations(user.id).then(async (rows) => {
+      const ids = rows.filter((r) => r.iBlockedThem).map((r) => r.otherId);
+      setBlocked(ids);
+      if (!ids.length) return;
+      const { data } = await supabase.from("profiles").select("id, username, display_name").in("id", ids);
+      setBlockedNames(Object.fromEntries((data ?? []).map((p) => [p.id, publicUsername(p)])));
+    }).catch(() => {});
   }, [user]);
 
   async function save<K extends keyof Settings>(key: K, value: Settings[K]) {
@@ -127,7 +133,7 @@ function SettingsPage() {
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground"><UserRound /></span>
             <span className="min-w-0 flex-1 text-left">
               <span className="block font-semibold">Your profile <span className="text-xs text-primary">✔ Urban Verified</span></span>
-              <span className="block truncate text-sm text-muted-foreground">Photo, name, username and about</span>
+              <span className="block truncate text-sm text-muted-foreground">Photo, name and about</span>
             </span>
             <ChevronRight className="text-muted-foreground" />
           </Link>
@@ -149,7 +155,7 @@ function SettingsPage() {
           ) : (
             blocked.map((id) => (
               <div key={id} className="mt-2 flex items-center justify-between text-sm">
-                <span className="truncate text-muted-foreground">{id.slice(0, 8)}…</span>
+                <span className="truncate text-muted-foreground">{blockedNames[id] ?? "Blocked contact"}</span>
                 <Button size="sm" variant="outline" onClick={async () => {
                   if (!user) return;
                   await unblockUser(user.id, id);

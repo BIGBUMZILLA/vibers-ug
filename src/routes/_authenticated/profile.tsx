@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({
     meta: [
       { title: "Your profile · VIBERS UG" },
-      { name: "description", content: "Update your VIBERS UG name, photo, username and status." },
+      { name: "description", content: "Update your VIBERS UG name, photo and status." },
       { property: "og:title", content: "Your profile · VIBERS UG" },
       { property: "og:description", content: "Update your VIBERS UG profile." },
       { property: "og:type", content: "website" },
