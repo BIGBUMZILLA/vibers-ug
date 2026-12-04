@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { getMyProfile, normalizePhone, type Profile } from "@/lib/chat";
+import { publicUsername } from "@/lib/public-identity";
 import { UserAvatar } from "@/components/UserAvatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -40,10 +41,6 @@ function ProfilePage() {
   async function save() {
     if (!profile || !user) return;
     const cleanUsername = profile.username.toLowerCase().replace(/[^a-z0-9_]/g, "");
-    if (!profile.display_name.trim()) {
-      toast.error("Add your name");
-      return;
-    }
     if (cleanUsername.length < 3) {
       toast.error("Username must have at least 3 letters or numbers");
       return;
@@ -58,7 +55,6 @@ function ProfilePage() {
     const { error } = await supabase
       .from("profiles")
       .update({
-        display_name: profile.display_name.trim(),
         username: cleanUsername,
         about: profile.about,
         phone: typedPhone || null,
@@ -124,7 +120,7 @@ function ProfilePage() {
               className="relative"
               aria-label="Change photo"
             >
-              <UserAvatar name={profile.display_name} avatar={profile.avatar_url} size={104} />
+              <UserAvatar name={publicUsername(profile)} avatar={profile.avatar_url} size={104} />
               <span className="absolute bottom-0 right-0 rounded-full bg-primary p-2 text-primary-foreground">
                 <Camera className="h-4 w-4" />
               </span>
@@ -144,19 +140,6 @@ function ProfilePage() {
             />
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="email">Account email</Label>
-            <Input id="email" value={user?.email ?? ""} disabled />
-            <p className="text-xs text-muted-foreground">Your secure sign-in email cannot be changed here yet.</p>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="display">Name</Label>
-            <Input
-              id="display"
-              value={profile.display_name}
-              onChange={(e) => setProfile({ ...profile, display_name: e.target.value })}
-            />
-          </div>
           <div className="space-y-2">
             <Label htmlFor="username">Username</Label>
             <Input
