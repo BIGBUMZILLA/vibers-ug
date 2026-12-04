@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { UserAvatar } from "@/components/UserAvatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { publicUsername } from "@/lib/public-identity";
 import {
   Dialog,
   DialogContent,
@@ -111,13 +112,9 @@ export function NewChatDialog({
                     picked ? "bg-accent/60" : ""
                   }`}
                 >
-                  <UserAvatar name={p.display_name} avatar={p.avatar_url} size={38} />
+                  <UserAvatar name={publicUsername(p)} avatar={p.avatar_url} size={38} />
                   <span className="min-w-0">
-                    <span className="block truncate font-medium">{p.display_name}</span>
-                    <span className="block truncate text-xs text-muted-foreground">
-                      @{p.username}
-                      {p.phone ? ` · ${p.phone}` : ""}
-                    </span>
+                    <span className="block truncate font-medium">{publicUsername(p)}</span>
                   </span>
                 </button>
               </li>

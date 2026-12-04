@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { playMeow } from "@/lib/meow";
+import { publicUsername } from "@/lib/public-identity";
 
 type Prefs = { message_notifications: boolean; group_notifications: boolean; notification_sound: boolean; notification_preview: boolean };
 const DEFAULTS: Prefs = { message_notifications: true, group_notifications: true, notification_sound: true, notification_preview: true };
@@ -29,13 +30,13 @@ export function MessageNotifier() {
         const [{ data: settings }, { data: convo }, { data: sender }] = await Promise.all([
           supabase.from("user_settings").select("message_notifications, group_notifications, notification_sound, notification_preview").eq("user_id", user.id).maybeSingle(),
           supabase.from("conversations").select("is_group, title").eq("id", m.conversation_id).maybeSingle(),
-          supabase.from("profiles").select("display_name").eq("id", m.sender_id).maybeSingle(),
+          supabase.from("profiles").select("username").eq("id", m.sender_id).maybeSingle(),
         ]);
         const prefs: Prefs = { ...DEFAULTS, ...(settings ?? {}) };
         const isGroup = convo?.is_group ?? false;
         if (isGroup ? !prefs.group_notifications : !prefs.message_notifications) return;
 
-        const name = sender?.display_name ?? "Someone";
+        const name = publicUsername(sender);
         const title = isGroup ? `${name} · ${convo?.title ?? "Group"}` : name;
         const body = !prefs.notification_preview ? "New message" : m.content?.trim() || (m.image_url ? "📷 Photo" : m.file_url ? "📎 File" : "New message");
 

@@ -8,6 +8,7 @@ import { UserAvatar } from "@/components/UserAvatar";
 import { SignedImage } from "@/components/SignedImage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { publicUsername } from "@/lib/public-identity";
 import {
   markRead,
   presenceLabel,
@@ -150,9 +151,9 @@ function ChatRoom() {
     return !!r && new Date(r).getTime() >= new Date(at).getTime();
   };
   const other = others[0];
-  const title = convo?.is_group ? (convo.title ?? "Group") : (other?.display_name ?? "Chat");
+  const title = convo?.is_group ? (convo.title ?? "Group") : publicUsername(other);
   const subtitle = convo?.is_group
-    ? people.map((p) => p.display_name.split(" ")[0]).join(", ")
+    ? people.map(publicUsername).join(", ")
     : other
       ? presenceLabel(other.last_seen)
       : "";
@@ -253,7 +254,7 @@ function ChatRoom() {
                 >
                   {convo?.is_group && !mine && (
                     <p className="mb-0.5 text-xs font-semibold text-primary">
-                      {sender?.display_name ?? "Someone"}
+                      {publicUsername(sender)}
                     </p>
                   )}
                   {m.is_deleted ? (

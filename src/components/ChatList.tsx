@@ -24,6 +24,7 @@ import {
   type Profile,
 } from "@/lib/chat";
 import { UserAvatar as PersonAvatar } from "@/components/UserAvatar";
+import { publicUsername } from "@/lib/public-identity";
 
 const FILTERS = ["All", "Unread", "Groups", "Direct"] as const;
 type Filter = (typeof FILTERS)[number];
@@ -42,7 +43,7 @@ export function ChatList() {
       if (filter === "Groups" && !c.is_group) return false;
       if (filter === "Direct" && c.is_group) return false;
       if (!q) return true;
-      const name = c.is_group ? (c.title ?? "") : c.others.map((o) => o.display_name).join(" ");
+      const name = c.is_group ? (c.title ?? "") : c.others.map(publicUsername).join(" ");
       return name.toLowerCase().includes(q);
     });
   }, [conversations, filter, query]);
@@ -173,7 +174,7 @@ export function ChatList() {
           <ul>
             {visible.map((c) => {
               const other = c.others[0];
-              const title = c.is_group ? (c.title ?? "Group") : (other?.display_name ?? "Chat");
+              const title = c.is_group ? (c.title ?? "Group") : publicUsername(other);
               const active = params.chatId === c.id;
               return (
                 <li key={c.id}>
@@ -234,12 +235,9 @@ export function ChatList() {
                     onClick={() => void openWith(p.id)}
                     className="flex w-full items-center gap-3 border-b px-4 py-3 text-left transition-colors hover:bg-accent/40 disabled:opacity-60"
                   >
-                    <PersonAvatar name={p.display_name} avatar={p.avatar_url} />
+                    <PersonAvatar name={publicUsername(p)} avatar={p.avatar_url} />
                     <span className="min-w-0">
-                      <span className="block truncate font-medium">{p.display_name}</span>
-                      <span className="block truncate text-xs text-muted-foreground">
-                        @{p.username}
-                      </span>
+                      <span className="block truncate font-medium">{publicUsername(p)}</span>
                     </span>
                   </button>
                 </li>
