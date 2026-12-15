@@ -13,4 +13,5 @@
 - Cache conversation lists by signed-in user and coalesce realtime invalidations; presence-only changes must not reload message history.
 - Derive seasonal presentation from the Africa/Kampala calendar after hydration; keep it independent of saved dark/light preferences.
 - Use the shared publicUsername helper for public identity labels: show the person's chosen name (display_name) with no "@", never an email; the user sees email-derived handles as emails.
-- Keep phone installation manifest-only and capture browser install prompts once in the root provider; installed windows reuse the same routes and Cloud data without a service worker or separate app bundle.
+- Capture browser install prompts once in the root provider; installed windows reuse the web routes and Cloud data. Explicit offline support uses vite-plugin-pwa generateSW with one preview-safe registrar and NetworkFirst HTML; never cache APIs, auth callbacks or Cloud responses.
+- Offline IndexedDB contains bounded, user-scoped read copies only; clear it on logout/account changes and never queue writes or treat it as the authoritative Cloud data. Offline reading must not bypass the managed route gate or server authorization.

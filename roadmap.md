@@ -1,4 +1,5 @@
 # VIBERS UG 256
+- [ ] Add guarded offline reopening, private read-only chat copies and themed connection feedback; verify generated worker and offline reading.
 - [x] Add themed Download VIBERS controls, standalone home-screen metadata and Garry cat icons; verify login/settings, phone instructions and browser prompt handling. Physical-phone installation requires publishing and a device check.
 - [x] Add GARRY picture generation with natural requests and an explicit Picture mode.
 - [x] Add the Christmas/New Year greeting and VIBERS wordmark spelling.

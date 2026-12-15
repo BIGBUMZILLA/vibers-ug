@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { listConversations, touchPresence } from "@/lib/chat";
+import { saveOfflineList } from "@/lib/offline-cache";
 
 /** One shared live feed of the signed-in user's conversations. */
 export function useConversations() {
@@ -19,6 +20,10 @@ export function useConversations() {
   const refresh = useCallback(async () => {
     await queryClient.invalidateQueries({ queryKey: ["conversations", meId] });
   }, [queryClient, meId]);
+
+  useEffect(() => {
+    if (meId && !loading) void saveOfflineList(meId, conversations).catch(() => {});
+  }, [meId, loading, conversations]);
 
   useEffect(() => {
     if (!user) return;

@@ -77,7 +77,7 @@ export function InstallAppProvider({ children }: { children: ReactNode }) {
           <DialogTitle className="font-display">Download VIBERS</DialogTitle>
           <DialogDescription>VIBERS UG 256 · Your people. Your city.</DialogDescription>
         </DialogHeader>
-        <p className="text-sm text-muted-foreground">Add VIBERS to your home screen and open it from the Garry cat icon. Your account, chats, GARRY AI and theme stay in the same app. An internet connection is required.</p>
+        <p className="text-sm text-muted-foreground">Add VIBERS to your home screen and open it from the Garry cat icon. Open the published app online first to save it for offline use. Previously loaded chats can be read without internet; sending, receiving, photos and GARRY AI need a connection.</p>
         {preview ? <div className="space-y-3">
           <p className="text-sm text-muted-foreground">Install from the live website, not this preview. New changes appear there after publishing.</p>
           <Button asChild className="w-full"><a href="https://vibers-ug-256.lovable.app" target="_blank" rel="noopener noreferrer"><ExternalLink />Open VIBERS website</a></Button>

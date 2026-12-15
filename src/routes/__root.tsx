@@ -23,6 +23,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
 import { InstallAppProvider } from "@/components/InstallApp";
 import appleIcon from "@/assets/vibers-cat-180.png.asset.json";
+import { OfflineAccess } from "@/components/OfflineAccess";
+import { registerOfflineApp } from "@/lib/offline-registration";
+import { setOfflineOwner } from "@/lib/offline-cache";
 
 function GlobalGarry() {
   const [open, setOpen] = useState(false);
@@ -162,8 +165,11 @@ function RootComponent() {
   const router = useRouter();
 
   useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((event) => {
+    void registerOfflineApp().catch(() => {});
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "SIGNED_OUT") void setOfflineOwner(session?.user.id ?? null).catch(() => {});
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      if (event === "SIGNED_OUT") queryClient.clear();
       router.invalidate();
       if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
     });
@@ -177,7 +183,7 @@ function RootComponent() {
         <InstallAppProvider>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <UrbanDoodles />
-        <Outlet />
+        <OfflineAccess><Outlet /></OfflineAccess>
         <GlobalGarry />
         <GlobalHolidayCountdown />
         <MessageNotifier />

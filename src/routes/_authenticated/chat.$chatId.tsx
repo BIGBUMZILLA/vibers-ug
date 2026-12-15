@@ -9,6 +9,7 @@ import { SignedImage } from "@/components/SignedImage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { publicUsername } from "@/lib/public-identity";
+import { saveOfflineRoom } from "@/lib/offline-cache";
 import {
   markRead,
   presenceLabel,
@@ -102,6 +103,10 @@ function ChatRoom() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    if (user && convo && people.length) void saveOfflineRoom(user.id, chatId, { convo, people, messages, savedAt: new Date().toISOString() }).catch(() => {});
+  }, [user?.id, chatId, convo, people, messages]);
 
   useEffect(() => {
     if (!user) return;
