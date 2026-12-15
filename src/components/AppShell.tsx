@@ -63,7 +63,7 @@ function Rail({ vertical }: { vertical: boolean }) {
  */
 export function AppShell({ children, pane }: { children: ReactNode; pane: "list" | "detail" }) {
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-background">
+    <div className="urban-shell flex w-full overflow-hidden bg-background">
       <Rail vertical />
       <div
         className={`${pane === "list" ? "flex" : "hidden"} min-h-0 w-full flex-col border-r md:flex md:w-[360px] md:shrink-0`}

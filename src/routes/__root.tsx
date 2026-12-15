@@ -21,6 +21,8 @@ import { MessageNotifier } from "@/components/MessageNotifier";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
+import { InstallAppProvider } from "@/components/InstallApp";
+import appleIcon from "@/assets/vibers-cat-180.png.asset.json";
 
 function GlobalGarry() {
   const [open, setOpen] = useState(false);
@@ -94,7 +96,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "theme-color", content: "#A3FF12" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-title", content: "VIBERS" },
       { title: "VIBERS UG 256 — The Pearl, connected" },
       {
         name: "description",
@@ -122,6 +127,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: appleIcon.url, sizes: "180x180" },
     ],
 
   }),
@@ -167,6 +174,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <SeasonalProvider>
+        <InstallAppProvider>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <UrbanDoodles />
         <Outlet />
@@ -174,6 +182,7 @@ function RootComponent() {
         <GlobalHolidayCountdown />
         <MessageNotifier />
         <Toaster position="top-center" />
+        </InstallAppProvider>
         </SeasonalProvider>
       </ThemeProvider>
     </QueryClientProvider>

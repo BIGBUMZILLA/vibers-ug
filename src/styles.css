@@ -150,6 +150,14 @@
 
 @utility chat-wallpaper { background-color: var(--chat-canvas); }
 body { margin: 0; letter-spacing: 0; }
+@media (display-mode: standalone) {
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+  }
+  .urban-shell { height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+}
 * { letter-spacing: 0; }
 .cat-glow { border: 1px solid color-mix(in srgb, var(--primary) 70%, transparent); box-shadow: var(--brand-glow), inset 0 0 35px color-mix(in srgb, var(--primary) 7%, transparent); }
 .urban-doodles { position: fixed; inset: 0; pointer-events: none; z-index: 1; color: var(--primary); opacity: .13; }

@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "VIBERS UG 256",
+  "short_name": "VIBERS",
+  "description": "Your people. Your city. Kampala conversations and GARRY AI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070707",
+  "theme_color": "#A3FF12",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/__l5e/assets-v1/e0114e40-00d0-4020-bdd5-753b5aa51d1f/vibers-cat-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/__l5e/assets-v1/8463c603-1254-4cd8-8bbd-c81a54c90f8f/vibers-cat-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import { listBlockRelations, unblockUser } from "@/lib/chat";
 import { publicUsername } from "@/lib/public-identity";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { InstallAppButton } from "@/components/InstallApp";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
@@ -143,6 +144,10 @@ function SettingsPage() {
       <Section title="Appearance">
         <Toggle id="dark" label="Dark mode" detail="Stays on across every page" checked={theme === "dark"} onChange={toggle} />
         <Toggle id="doodles" label="Background doodles" checked={doodles} onChange={toggleDoodles} />
+      </Section>
+
+      <Section title="VIBERS on your phone">
+        <InstallAppButton className="mx-2 h-11" />
       </Section>
 
       <Section title="Privacy">
