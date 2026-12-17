@@ -11,5 +11,6 @@ export const getCallConfig = createServerFn({ method: 'GET' })
   if (value) {
    try { relay = schema.parse(JSON.parse(value)); } catch { throw new Error('The calling relay configuration needs correcting.'); }
   }
-  return { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, ...relay], relayConfigured: relay.some(server => (Array.isArray(server.urls) ? server.urls : [server.urls]).some(url => /^turns?:/.test(url))) };
+  const iceServers: z.infer<typeof schema> = [{ urls: 'stun:stun.l.google.com:19302' }, ...relay];
+  return { iceServers, relayConfigured: relay.some(server => (Array.isArray(server.urls) ? server.urls : [server.urls]).some(url => /^turns?:/.test(url))) };
  });
