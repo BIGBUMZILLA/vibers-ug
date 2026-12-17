@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ImagePlus, Send, Smile, Trash2 } from "lucide-react";
+import { ArrowLeft, ImagePlus, Send, Smile, Trash2, Phone, Video } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { publicUsername } from "@/lib/public-identity";
 import { saveOfflineRoom } from "@/lib/offline-cache";
+import { useCalls } from "@/components/CallProvider";
+import { callCanStart } from "@/lib/call-rules";
 import {
   markRead,
   presenceLabel,
@@ -41,6 +43,15 @@ type Reaction = { message_id: string; user_id: string; emoji: string };
 function ChatRoom() {
   const { chatId } = Route.useParams();
   const { user } = useAuth();
+  const calls = useCalls();
+  const [online, setOnline] = useState(true);
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    update();
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => { window.removeEventListener('online', update); window.removeEventListener('offline', update); };
+  }, []);
   const navigate = useNavigate();
   const [messages, setMessages] = useState<Message[]>([]);
   const [reactions, setReactions] = useState<Reaction[]>([]);
@@ -231,10 +242,14 @@ function ChatRoom() {
           avatar={convo?.is_group ? convo.avatar_url : other?.avatar_url}
           size={40}
         />
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="truncate font-display font-semibold leading-tight">{title}</p>
           <p className="truncate text-xs text-primary-foreground/80">{subtitle}</p>
         </div>
+        {!convo?.is_group && <div className="flex shrink-0 gap-1">
+          <Button variant="ghost" size="icon" aria-label="Voice call" title="Voice call" disabled={!convo || !callCanStart(false, others.length, online, calls.busy)} onClick={() => { if (other) void calls.start(chatId, other.id, 'voice'); }}><Phone /></Button>
+          <Button variant="ghost" size="icon" aria-label="Video call" title="Video call" disabled={!convo || !callCanStart(false, others.length, online, calls.busy)} onClick={() => { if (other) void calls.start(chatId, other.id, 'video'); }}><Video /></Button>
+        </div>}
       </header>
 
       <div className="chat-wallpaper flex-1 space-y-2 overflow-y-auto px-3 py-4">

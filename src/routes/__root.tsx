@@ -26,6 +26,7 @@ import appleIcon from "@/assets/vibers-cat-180.png.asset.json";
 import { OfflineAccess } from "@/components/OfflineAccess";
 import { registerOfflineApp } from "@/lib/offline-registration";
 import { setOfflineOwner } from "@/lib/offline-cache";
+import { CallProvider } from "@/components/CallProvider";
 
 function GlobalGarry() {
   const [open, setOpen] = useState(false);
@@ -181,6 +182,7 @@ function RootComponent() {
       <ThemeProvider>
         <SeasonalProvider>
         <InstallAppProvider>
+        <CallProvider>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <UrbanDoodles />
         <OfflineAccess><Outlet /></OfflineAccess>
@@ -188,6 +190,7 @@ function RootComponent() {
         <GlobalHolidayCountdown />
         <MessageNotifier />
         <Toaster position="top-center" />
+        </CallProvider>
         </InstallAppProvider>
         </SeasonalProvider>
       </ThemeProvider>

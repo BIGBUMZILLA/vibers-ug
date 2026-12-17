@@ -1,4 +1,8 @@
 # VIBERS UG 256
+- [ ] Add private one-to-one voice/video calls, incoming call controls, mute/camera controls; test connection and cleanup.
+- [ ] Confirm external connection discovery and configure a relay for restricted mobile networks (awaiting permission/service).
+- [ ] Prepare native Android/iPhone app with shared accounts, chats and calling; Android APK/store releases require signing and developer accounts.
+- [ ] Verify website installation separately from native phone releases.
 - [ ] Add guarded offline reopening, private read-only chat copies and themed connection feedback; verify generated worker and offline reading.
 - [x] Add themed Download VIBERS controls, standalone home-screen metadata and Garry cat icons; verify login/settings, phone instructions and browser prompt handling. Physical-phone installation requires publishing and a device check.
 - [x] Add GARRY picture generation with natural requests and an explicit Picture mode.
@@ -12,4 +16,4 @@
 - [x] Keep live accounts and messaging; improve chat layout, receipts and attachments.
 - [x] Add separate local demo, working preferences, profile badge and global Garry dialog.
 - [x] Apply required package update.
-- [ ] Status, Channels, Communities screens and video calls (database ready, screens still placeholders).
+- [ ] Status, Channels, Communities screens (prior request; screens still placeholders).
