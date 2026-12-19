@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { CatBrand } from '@/components/CatBrand';
 import { publicUsername } from '@/lib/public-identity';
-import { callExpired, callFinished, type CallStatus } from '@/lib/call-rules';
+import { callExpired, callFinished, callCanReceive, type CallStatus } from '@/lib/call-rules';
 import { playMeow } from '@/lib/meow';
 import { useServerFn } from '@tanstack/react-start';
 import { getCallConfig } from '@/lib/call-config.functions';
@@ -23,11 +23,13 @@ function Media({ stream, local = false, video = true }: { stream: MediaStream | 
  useEffect(() => {
   const element = ref.current;
   if (!element) return;
+  let live = true;
   element.srcObject = stream;
-  if (stream) void element.play().catch(() => setNeedsPlay(true));
-  return () => { element.srcObject = null; };
+  setNeedsPlay(false);
+  if (stream) void element.play().catch(error => { if (live && error?.name !== 'AbortError') setNeedsPlay(true); });
+  return () => { live = false; element.srcObject = null; };
  }, [stream]);
- return <><video ref={ref} autoPlay playsInline muted={local} aria-label={local ? 'Your camera' : 'Other person’s camera'} className={video ? `w-full rounded-xl bg-background object-cover ${local ? 'max-h-32' : 'max-h-[40dvh]'}` : 'hidden'} />{needsPlay && <Button variant="outline" onClick={() => { void ref.current?.play().then(() => setNeedsPlay(false)); }}>Enable call audio</Button>}</>;
+ return <><video ref={ref} autoPlay playsInline muted={local} onPlaying={() => setNeedsPlay(false)} aria-label={local ? 'Your camera' : 'Other person’s camera'} className={video ? `w-full rounded-xl bg-background object-cover ${local ? 'max-h-32' : 'max-h-[35dvh]'}` : 'hidden'} />{needsPlay && <Button variant="outline" onClick={() => { void ref.current?.play().then(() => setNeedsPlay(false)).catch(() => toast.error('Tap again to enable call playback.')); }}>{local ? 'Enable camera preview' : 'Enable call audio'}</Button>}</>;
 }
 
 export function CallProvider({ children }: { children: ReactNode }) {
@@ -51,11 +53,13 @@ export function CallProvider({ children }: { children: ReactNode }) {
  const seen = useRef(new Set<string>());
  const generation = useRef(0);
  const ending = useRef(false);
+ const applying = useRef<Promise<void> | null>(null);
+ const [relayConfigured, setRelayConfigured] = useState(false);
  function assign(value: Call | null) { current.current = value; setCall(value); }
  function cleanup() {
   generation.current++; pc.current?.close(); pc.current = null;
   stream.current?.getTracks().forEach(track => track.stop()); stream.current = null;
-  pending.current = []; remotePending.current = []; seen.current.clear();
+  pending.current = []; remotePending.current = []; seen.current.clear(); applying.current = null;
   setLocal(null); setRemote(null); setConnected(false); setMuted(false); setCameraOff(false); setElapsed(0);
   busyRef.current = false; setBusy(false);
  }
@@ -83,16 +87,25 @@ export function CallProvider({ children }: { children: ReactNode }) {
  }
  async function applyDescription(description: RTCSessionDescriptionInit) {
   const peer = pc.current;
-  if (!peer || peer.remoteDescription) return;
-  await peer.setRemoteDescription(description);
-  const queue = remotePending.current.splice(0);
-  for (const candidate of queue) await peer.addIceCandidate(candidate);
+  if (!peer) return;
+  if (applying.current) return applying.current;
+  if (peer.remoteDescription) return;
+  const task = (async () => {
+   await peer.setRemoteDescription(description);
+   if (pc.current !== peer) return;
+   const queue = remotePending.current.splice(0);
+   for (const candidate of queue) await peer.addIceCandidate(candidate);
+  })();
+  applying.current = task;
+  try { await task; } finally { if (applying.current === task) applying.current = null; }
  }
  async function prepare(kind: 'voice' | 'video') {
   if (!navigator.onLine) throw new Error('Calls need an internet connection.');
   if (!navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection) throw new Error('This browser cannot make calls. Open VIBERS in Safari or Chrome.');
   const token = generation.current;
   const config = await fetchConfig();
+  if (generation.current !== token) throw new Error('Call cancelled.');
+  setRelayConfigured(config.relayConfigured);
   const media = await navigator.mediaDevices.getUserMedia({ audio: true, video: kind === 'video' ? { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } : false });
   if (generation.current !== token) { media.getTracks().forEach(track => track.stop()); throw new Error('Call cancelled.'); }
   stream.current = media; setLocal(media);
@@ -100,7 +113,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
   pc.current = peer;
   media.getTracks().forEach(track => peer.addTrack(track, media));
   peer.onicecandidate = event => { if (event.candidate) void sendCandidate(event.candidate.toJSON()); };
-  peer.ontrack = event => { const incoming = event.streams[0]; if (incoming) setRemote(incoming); };
+  peer.ontrack = event => { setRemote(previous => event.streams[0] ?? new MediaStream([...(previous?.getTracks() ?? []), event.track])); };
   peer.onconnectionstatechange = () => {
    if (peer !== pc.current) return;
    setConnected(peer.connectionState === 'connected');
@@ -123,6 +136,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
    if (error) throw new Error('Could not start this call. Check your connection and whether this contact is blocked.');
    if (pc.current !== peer) { await supabase.from('calls').update({ status: 'ended' }).eq('id', id); return; }
    assign(data as unknown as Call);
+   busyRef.current = false; setBusy(false);
    for (const candidate of pending.current.splice(0)) await sendCandidate(candidate);
   } catch (error) { report(error); if (current.current) await finish('failed'); else cleanup(); }
  }
@@ -138,6 +152,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
    if (error) throw new Error('The call has ended or could not be answered.');
    if (pc.current !== peer) return;
    assign(data as unknown as Call);
+   busyRef.current = false; setBusy(false);
   } catch (error) { report(error); await finish('failed'); }
  }
  useEffect(() => {
@@ -151,6 +166,8 @@ export function CallProvider({ children }: { children: ReactNode }) {
      toast.info(row.status === 'declined' ? 'Call declined' : row.status === 'missed' ? 'No answer' : 'Call ended');
      cleanup(); assign(null);
     } else assign(row);
+   } else if (!callCanReceive(busyRef.current, active?.id ?? null, row.id) && row.callee_id === user.id && row.status === 'ringing') {
+    void supabase.from('calls').update({ status: 'declined' }).eq('id', row.id).eq('status', 'ringing');
    } else if (!active && !busyRef.current && row.callee_id === user.id && row.status === 'ringing' && !callExpired(row.created_at)) {
     assign(row);
     void supabase.from('user_settings').select('notification_sound').eq('user_id', user.id).maybeSingle().then(({ data }) => { if (data?.notification_sound !== false) playMeow(); });
@@ -173,7 +190,10 @@ export function CallProvider({ children }: { children: ReactNode }) {
    .subscribe(status => { if (status === 'SUBSCRIBED') void recover(); });
   const offline = () => { if (current.current) { toast.error('Call ended: you are offline.'); void finish('failed'); } };
   window.addEventListener('offline', offline);
-  return () => { live = false; window.removeEventListener('offline', offline); void supabase.removeChannel(channel); cleanup(); current.current = null; };
+  const resume = () => { if (document.visibilityState === 'visible') void recover(); };
+  window.addEventListener('online', resume);
+  document.addEventListener('visibilitychange', resume);
+  return () => { live = false; window.removeEventListener('offline', offline); window.removeEventListener('online', resume); document.removeEventListener('visibilitychange', resume); void supabase.removeChannel(channel); cleanup(); current.current = null; };
  }, [user?.id]);
  useEffect(() => {
   if (!call || !user) return;
@@ -209,11 +229,11 @@ export function CallProvider({ children }: { children: ReactNode }) {
  }, [call?.id, call?.status, connected]);
  useEffect(() => { if (!connected) return; const timer = setInterval(() => setElapsed(value => value + 1), 1000); return () => clearInterval(timer); }, [connected]);
  const incoming = !!call && call.callee_id === user?.id && call.status === 'ringing';
- return <CallContext.Provider value={{ busy: busy || !!call, start }}>{children}<Dialog open={!!call || busy} onOpenChange={open => { if (!open) void finish(incoming ? 'declined' : 'ended'); }}><DialogContent className="max-w-lg rounded-2xl border-primary/40 bg-card" onInteractOutside={e => e.preventDefault()}>
+ return <CallContext.Provider value={{ busy: busy || !!call, start }}>{children}<Dialog open={!!call || busy} onOpenChange={open => { if (!open) void finish(incoming ? 'declined' : 'ended'); }}><DialogContent className="max-h-[calc(100dvh-2rem)] max-w-lg overflow-y-auto rounded-2xl border-primary/40 bg-card" onInteractOutside={e => e.preventDefault()}>
   <div className="flex items-center gap-3"><CatBrand compact /><div className="min-w-0"><DialogTitle className="truncate font-display">{call ? name : 'Preparing call…'}</DialogTitle><DialogDescription>{call?.kind === 'video' ? 'Video call' : 'Voice call'} · VIBERS</DialogDescription></div></div>
   <p role="status" className="text-center text-sm text-primary">{incoming ? 'Incoming call' : connected ? `Connected · ${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, '0')}` : call?.status === 'ringing' ? 'Calling…' : 'Connecting…'}</p>
   {!incoming && <div className="space-y-2"><Media stream={remote} video={call?.kind === 'video'} />{call?.kind === 'video' && <div className="ml-auto w-32"><Media stream={local} local /></div>}</div>}
   {incoming ? <div className="flex justify-center gap-3"><Button onClick={() => void answer()} disabled={busy}><Phone />Accept call</Button><Button variant="destructive" onClick={() => void finish('declined')}><PhoneOff />Decline call</Button></div> : <div className="flex flex-wrap justify-center gap-3">{local && <Button variant="outline" aria-label={muted ? 'Unmute microphone' : 'Mute microphone'} onClick={() => { stream.current?.getAudioTracks().forEach(track => { track.enabled = muted; }); setMuted(!muted); }}>{muted ? <MicOff /> : <Mic />}</Button>}{local && call?.kind === 'video' && <Button variant="outline" aria-label={cameraOff ? 'Turn camera on' : 'Turn camera off'} onClick={() => { stream.current?.getVideoTracks().forEach(track => { track.enabled = cameraOff; }); setCameraOff(!cameraOff); }}>{cameraOff ? <VideoOff /> : <Video />}</Button>}<Button variant="destructive" onClick={() => void finish()}><PhoneOff />End call</Button></div>}
-  <p className="text-center text-xs text-muted-foreground">Keep VIBERS open to receive calls. Calls need internet and microphone permission{call?.kind === 'video' ? ' plus camera permission' : ''}. Some mobile networks need a calling relay, which is not configured yet.</p>
+  <p className="text-center text-xs text-muted-foreground">Keep VIBERS open to receive calls. Calls need internet and microphone permission{call?.kind === 'video' ? ' plus camera permission' : ''}.{!relayConfigured && ' Some mobile networks need a calling relay, which is not configured yet.'}</p>
  </DialogContent></Dialog></CallContext.Provider>;
 }

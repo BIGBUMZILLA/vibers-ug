@@ -22,7 +22,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
 import { InstallAppProvider } from "@/components/InstallApp";
-import appleIcon from "@/assets/vibers-cat-180.png.asset.json";
+import appleIcon from "@/assets/vibers-circle-180.png.asset.json";
 import { OfflineAccess } from "@/components/OfflineAccess";
 import { registerOfflineApp } from "@/lib/offline-registration";
 import { setOfflineOwner } from "@/lib/offline-cache";

@@ -11,16 +11,16 @@
   "lang": "en",
   "icons": [
     {
-      "src": "/__l5e/assets-v1/e0114e40-00d0-4020-bdd5-753b5aa51d1f/vibers-cat-192.png",
+      "src": "/__l5e/assets-v1/02fd1d45-8715-4b4c-858a-5fc98a3be315/vibers-circle-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "/__l5e/assets-v1/8463c603-1254-4cd8-8bbd-c81a54c90f8f/vibers-cat-512.png",
+      "src": "/__l5e/assets-v1/1f88cb44-a4db-4901-850d-b31e071ae0a0/vibers-circle-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

@@ -1,6 +1,8 @@
 # VIBERS UG 256
-- [ ] Add private one-to-one voice/video calls, incoming call controls, mute/camera controls; test connection and cleanup.
-- [ ] Confirm external connection discovery and configure a relay for restricted mobile networks (awaiting permission/service).
+- [x] Make installed VIBERS cat artwork circular with transparent corners; verify served install icons. Phone systems control the outer icon shape.
+- [x] Add private one-to-one voice/video calls, incoming accept/decline, mute/camera controls; verify real two-account audio/video, playback, hangup, offline failure, permissions and media cleanup at desktop and mobile sizes.
+- [ ] Physical Android Chrome and iPhone Safari calls (awaiting real devices); background/locked-screen incoming calls are not supported by the web app.
+- [ ] Configure a relay for restricted mobile networks (awaiting calling relay service credentials); ordinary connection discovery is configured and verified in browser calls.
 - [ ] Prepare native Android/iPhone app with shared accounts, chats and calling; Android APK/store releases require signing and developer accounts.
 - [ ] Verify website installation separately from native phone releases.
 - [ ] Add guarded offline reopening, private read-only chat copies and themed connection feedback; verify generated worker and offline reading.
